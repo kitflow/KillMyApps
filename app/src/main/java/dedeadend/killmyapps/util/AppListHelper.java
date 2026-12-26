@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Set;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.model.AppInfo;
 import dedeadend.killmyapps.model.PKGName;
 
@@ -58,13 +59,14 @@ public class AppListHelper {
                 shouldRemove = !launcherPkgNames.contains(pkgName);
 
             return shouldRemove
+                    || ProtectedPackages.isProtected(pkgName)
                     || (hideCriticalPackages && CRITICAL_PACKAGES.contains(pkgName))
                     || (hideDefaultLauncher && pkgName.equals(launcherPkg))
                     || (hideDefaultAlarm && pkgName.equals(alarmPkg))
                     || (hideDefaultKeyboard && pkgName.equals(keyboardPkg))
                     || (hideDefaultDialer && pkgName.equals(dialerPkg))
                     || (hideDefaultSms && pkgName.equals(smsPkg))
-                    || (hideKillMyApps && pkgName.equals("dedeadend.killmyapps"));
+                    || (hideKillMyApps && pkgName.equals(BuildConfig.APPLICATION_ID));
         });
 
         return AppInfo.utils.applicationInfoList2AppInfoList(context, applications);
@@ -114,6 +116,7 @@ public class AppListHelper {
                 shouldRemove = shouldRemove || !launcherPkgNames.contains(pkgName);
 
             return shouldRemove
+                    || ProtectedPackages.isProtected(pkgName)
                     || (selectionMode == 0 && selectionListHash.contains(pkgName))
                     || (selectionMode == 1 && !selectionListHash.contains(pkgName))
                     || (hideCriticalPackages && CRITICAL_PACKAGES.contains(pkgName))
@@ -122,7 +125,7 @@ public class AppListHelper {
                     || (hideDefaultKeyboard && pkgName.equals(keyboardPkg))
                     || (hideDefaultDialer && pkgName.equals(dialerPkg))
                     || (hideDefaultSms && pkgName.equals(smsPkg))
-                    || (hideKillMyApps && pkgName.equals("dedeadend.killmyapps"));
+                    || (hideKillMyApps && pkgName.equals(BuildConfig.APPLICATION_ID));
         });
 
         return AppInfo.utils.applicationInfoList2AppInfoList(context, applications);

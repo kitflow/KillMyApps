@@ -7,9 +7,9 @@
         android:shortcutLongLabel="@string/shortcut_kill_long"
         android:shortcutShortLabel="@string/shortcut_kill_short">
         <intent
-            android:action="dedeadend.killmyapps.action.SHORTCUT_KILL"
+            android:action="com.kitflow.killmyapps.action.SHORTCUT_KILL"
             android:targetClass="dedeadend.killmyapps.shortcut.ShortcutActivity"
-            android:targetPackage="dedeadend.killmyapps" />
+            android:targetPackage="com.kitflow.killmyapps" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -18,9 +18,9 @@
         android:shortcutLongLabel="@string/shortcut_sleep_long"
         android:shortcutShortLabel="@string/shortcut_sleep_short">
         <intent
-            android:action="dedeadend.killmyapps.action.SHORTCUT_SLEEP"
+            android:action="com.kitflow.killmyapps.action.SHORTCUT_SLEEP"
             android:targetClass="dedeadend.killmyapps.shortcut.ShortcutActivity"
-            android:targetPackage="dedeadend.killmyapps" />
+            android:targetPackage="com.kitflow.killmyapps" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -29,8 +29,8 @@
         android:shortcutLongLabel="@string/shortcut_combo_long"
         android:shortcutShortLabel="@string/shortcut_combo_short">
         <intent
-            android:action="dedeadend.killmyapps.action.SHORTCUT_COMBO"
+            android:action="com.kitflow.killmyapps.action.SHORTCUT_COMBO"
             android:targetClass="dedeadend.killmyapps.shortcut.ShortcutActivity"
-            android:targetPackage="dedeadend.killmyapps" />
+            android:targetPackage="com.kitflow.killmyapps" />
     </shortcut>
 </shortcuts>

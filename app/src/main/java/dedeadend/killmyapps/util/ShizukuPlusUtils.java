@@ -11,6 +11,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.IKillAppService;
 import dedeadend.killmyapps.model.AppInfo;
 import dedeadend.killmyapps.service.ShizukuUserService;
@@ -25,12 +26,12 @@ public class ShizukuPlusUtils {
     private static volatile CountDownLatch bindLatch;
 
     private static final Shizuku.UserServiceArgs userServiceArgs = new Shizuku.UserServiceArgs(
-            new ComponentName("dedeadend.killmyapps", ShizukuUserService.class.getName())
+            new ComponentName(BuildConfig.APPLICATION_ID, ShizukuUserService.class.getName())
     )
             .daemon(false)
             .processNameSuffix("shizuku")
             .debuggable(false)
-            .version(2);
+            .version(3);
 
     private static final ServiceConnection userServiceConnection = new ServiceConnection() {
 
@@ -134,6 +135,8 @@ public class ShizukuPlusUtils {
     }
 
     public static boolean killApp(String pkgName, int level) {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return false;
         if (!ensureServiceBound())
             return false;
 
@@ -160,8 +163,12 @@ public class ShizukuPlusUtils {
         IKillAppService service = killAppService;
         try {
             List<String> packages = new ArrayList<>(appList.size());
-            for (AppInfo app : appList)
-                packages.add(app.getPkgName());
+            for (AppInfo app : appList) {
+                if (app != null && !ProtectedPackages.isProtected(app.getPkgName()))
+                    packages.add(app.getPkgName());
+            }
+            if (packages.isEmpty())
+                return 0;
             return service.killListOfApps(packages, level);
         } catch (Exception e) {
             LogHelper.create(LogHelper.TAG_SHIZUKU_PLUS, e.getMessage());

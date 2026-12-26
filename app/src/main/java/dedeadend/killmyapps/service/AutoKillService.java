@@ -18,6 +18,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.MainActivity;
 import dedeadend.killmyapps.R;
 import dedeadend.killmyapps.util.AutoKillHelper;
@@ -25,8 +26,8 @@ import dedeadend.killmyapps.util.LogHelper;
 
 public class AutoKillService extends Service {
 
-    public static final String ACTION_CANCEL_SCREEN_OFF_KILL = "dedeadend.killmyapps.action.CANCEL_SCREEN_OFF_KILL";
-    public static final String ACTION_SKIP_SCHEDULED_FALLBACK = "dedeadend.killmyapps.action.SKIP_SCHEDULED_FALLBACK";
+    public static final String ACTION_CANCEL_SCREEN_OFF_KILL = BuildConfig.APPLICATION_ID + ".action.CANCEL_SCREEN_OFF_KILL";
+    public static final String ACTION_SKIP_SCHEDULED_FALLBACK = BuildConfig.APPLICATION_ID + ".action.SKIP_SCHEDULED_FALLBACK";
     private static final String CHANNEL_ID = "auto_kill_channel";
     private static final int NOTIFICATION_ID = 1001;
 
@@ -138,7 +139,7 @@ public class AutoKillService extends Service {
         if (powerManager != null) {
             wakeLock = powerManager.newWakeLock(
                     PowerManager.PARTIAL_WAKE_LOCK,
-                    "KillMyApps:ScreenOffWakeLock"
+                    "KillMyAppsFork:ScreenOffWakeLock"
             );
             wakeLock.acquire(remainingMillis + 10000L);
         }
@@ -210,7 +211,7 @@ public class AutoKillService extends Service {
 
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle("Auto Kill Service")
-                .setContentText("KillMyApps will close apps automatically based on your settings")
+                .setContentText("KillMyApps Fork will close apps automatically based on your settings")
                 .setSmallIcon(R.drawable.ic_snow)
                 .setPriority(NotificationCompat.PRIORITY_MIN)
                 .setContentIntent(pendingIntent)

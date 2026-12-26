@@ -4,6 +4,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.List;
 
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.model.AppInfo;
 
 public class SuUtils {
@@ -34,6 +35,8 @@ public class SuUtils {
     }
 
     public static boolean killApp(String pkgName, int level) {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return false;
         try {
             process = Runtime.getRuntime().exec("su");
             DataOutputStream os = new DataOutputStream(process.getOutputStream());
@@ -65,8 +68,12 @@ public class SuUtils {
             boolean killMyApps = false;
 
             for (AppInfo app : appList) {
+                if (app == null)
+                    continue;
                 String pkgName = app.getPkgName();
-                if (pkgName.equals("dedeadend.killmyapps")) {
+                if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+                    continue;
+                if (pkgName.equals(BuildConfig.APPLICATION_ID)) {
                     killMyApps = true;
                     continue;
                 }
@@ -96,6 +103,8 @@ public class SuUtils {
     }
 
     private static void appendKillCommands(DataOutputStream os, String pkgName, int level) throws IOException {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return;
         switch (level) {
             case 0:
                 os.writeBytes("am kill " + pkgName + "\n");

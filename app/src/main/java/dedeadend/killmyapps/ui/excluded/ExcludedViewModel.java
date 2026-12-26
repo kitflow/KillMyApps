@@ -12,6 +12,7 @@ import dedeadend.killmyapps.App;
 import dedeadend.killmyapps.model.AppInfo;
 import dedeadend.killmyapps.model.PKGName;
 import dedeadend.killmyapps.util.AppListHelper;
+import dedeadend.killmyapps.util.ProtectedPackages;
 
 public class ExcludedViewModel extends ViewModel {
 
@@ -45,9 +46,14 @@ public class ExcludedViewModel extends ViewModel {
                 for (AppInfo app : apps)
                     appsListMap.put(app.getPkgName(), app);
                 for (int i = 0; i < pkgs.size(); i++) {
-                    if (appsListMap.containsKey(pkgs.get(i).name)) {
-                        exApps.add(appsListMap.get(pkgs.get(i).name));
-                        apps.remove(appsListMap.get(pkgs.get(i).name));
+                    PKGName pkg = pkgs.get(i);
+                    if (ProtectedPackages.isProtected(pkg.name)) {
+                        App.database.excludedPkgDao().delete(pkg);
+                        continue;
+                    }
+                    if (appsListMap.containsKey(pkg.name)) {
+                        exApps.add(appsListMap.get(pkg.name));
+                        apps.remove(appsListMap.get(pkg.name));
                     }
                 }
                 exApps.sort(AppInfo::compareTo);
@@ -69,6 +75,8 @@ public class ExcludedViewModel extends ViewModel {
     }
 
     public void addExcluded(AppInfo appInfo) {
+        if (appInfo == null || ProtectedPackages.isProtected(appInfo.getPkgName()))
+            return;
         App.executorService.execute(new Runnable() {
             @Override
             public void run() {

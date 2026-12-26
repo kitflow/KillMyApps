@@ -12,15 +12,16 @@ import android.widget.RemoteViews;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.util.AppListHelper;
 import dedeadend.killmyapps.util.LogHelper;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
 public abstract class BaseWidgetProvider extends AppWidgetProvider {
 
-    private static final String ACTION_WIDGET = "dedeadend.killmyapps.action.WIDGET_ACTION";
+    private static final String ACTION_WIDGET = BuildConfig.APPLICATION_ID + ".action.WIDGET_ACTION";
 
-    private static final String ACTION_REFRESH = "dedeadend.killmyapps.action.WIDGET_REFRESH_COUNT";
+    private static final String ACTION_REFRESH = BuildConfig.APPLICATION_ID + ".action.WIDGET_REFRESH_COUNT";
 
     private static final String EXTRA_ACTION = "widget_action";
 
@@ -173,7 +174,7 @@ public abstract class BaseWidgetProvider extends AppWidgetProvider {
                 actionIntent.setAction(ACTION_WIDGET);
                 actionIntent.putExtra(EXTRA_ACTION, actions[i]);
                 actionIntent.putExtra(EXTRA_WIDGET_ID, widgetId);
-                actionIntent.setData(Uri.parse("killmyapps://widget/" +
+                actionIntent.setData(Uri.parse("killmyapps-kitflow://widget/" +
                         getClass().getSimpleName() + "/" + widgetId + "/" + actions[i]));
                 PendingIntent pendingIntent = PendingIntent.getBroadcast(context,
                         getClass().getName().hashCode() * 100 + widgetId * 10 + actions[i],
@@ -186,7 +187,7 @@ public abstract class BaseWidgetProvider extends AppWidgetProvider {
                 Intent refreshIntent = new Intent(context, getClass());
                 refreshIntent.setAction(ACTION_REFRESH);
                 refreshIntent.putExtra(EXTRA_WIDGET_ID, widgetId);
-                refreshIntent.setData(Uri.parse("killmyapps://widget/refresh/" +
+                refreshIntent.setData(Uri.parse("killmyapps-kitflow://widget/refresh/" +
                         getClass().getSimpleName() + "/" + widgetId));
                 PendingIntent refreshPendingIntent = PendingIntent.getBroadcast(context,
                         getClass().getName().hashCode() * 31 + widgetId * 7,

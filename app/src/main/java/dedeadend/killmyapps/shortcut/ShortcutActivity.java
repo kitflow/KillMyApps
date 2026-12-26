@@ -5,13 +5,14 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.util.QuickActionsHelper;
 
 public class ShortcutActivity extends Activity {
 
-    public static final String ACTION_KILL = "dedeadend.killmyapps.action.SHORTCUT_KILL";
-    public static final String ACTION_SLEEP = "dedeadend.killmyapps.action.SHORTCUT_SLEEP";
-    public static final String ACTION_COMBO = "dedeadend.killmyapps.action.SHORTCUT_COMBO";
+    public static final String ACTION_KILL = BuildConfig.APPLICATION_ID + ".action.SHORTCUT_KILL";
+    public static final String ACTION_SLEEP = BuildConfig.APPLICATION_ID + ".action.SHORTCUT_SLEEP";
+    public static final String ACTION_COMBO = BuildConfig.APPLICATION_ID + ".action.SHORTCUT_COMBO";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

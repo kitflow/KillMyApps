@@ -4,13 +4,17 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
 
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.IKillAppService;
 import dedeadend.killmyapps.util.LogHelper;
+import dedeadend.killmyapps.util.ProtectedPackages;
 
 public class ShizukuUserService extends IKillAppService.Stub {
 
     @Override
     public boolean killApp(String pkgName, int level) {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return false;
         Process process = null;
         try {
             process = Runtime.getRuntime().exec(new String[]{"sh"});
@@ -47,7 +51,9 @@ public class ShizukuUserService extends IKillAppService.Stub {
             boolean killMyApps = false;
 
             for (String pkg : packages) {
-                if ("dedeadend.killmyapps".equals(pkg)) {
+                if (pkg == null || ProtectedPackages.isProtected(pkg))
+                    continue;
+                if (BuildConfig.APPLICATION_ID.equals(pkg)) {
                     killMyApps = true;
                     continue;
                 }
@@ -81,6 +87,8 @@ public class ShizukuUserService extends IKillAppService.Stub {
     }
 
     private static void appendKillCommands(OutputStream os, String pkgName, int level) throws IOException {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return;
         switch (level) {
             case 0:
                 os.write(("am kill " + pkgName + "\n").getBytes());

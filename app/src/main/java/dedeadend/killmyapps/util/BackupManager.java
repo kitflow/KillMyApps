@@ -116,6 +116,8 @@ public class BackupManager {
         Map<String, ?> previousSettings = App.settings.getAll();
         List<PKGName> newPackages = new ArrayList<>(backup.packages.size());
         for (String packageName : backup.packages) {
+            if (ProtectedPackages.isProtected(packageName))
+                continue;
             PKGName item = new PKGName();
             item.name = packageName;
             newPackages.add(item);
@@ -312,6 +314,8 @@ public class BackupManager {
                 String packageName = ((String) value).trim();
                 if (!isValidPackageName(packageName))
                     throw new BackupException("The backup contains an invalid package name.");
+                if (ProtectedPackages.isProtected(packageName))
+                    continue;
                 uniquePackages.add(packageName);
             }
 

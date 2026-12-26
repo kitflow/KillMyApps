@@ -62,7 +62,7 @@
             android:label="Kill Apps">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.KILL_APPS" />
+                <action android:name="${applicationId}.action.KILL_APPS" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -76,7 +76,7 @@
             android:label="Kill">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDGET_ACTION" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -88,7 +88,7 @@
             android:label="Sleep">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDGET_ACTION" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -100,7 +100,7 @@
             android:label="Kill &amp; Sleep">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDGET_ACTION" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -114,7 +114,7 @@
             android:label="Kill (Transparent)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDGET_ACTION" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -126,7 +126,7 @@
             android:label="Sleep (transparent)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDGET_ACTION" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -138,7 +138,7 @@
             android:label="Kill &amp; Sleep (transparent)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDGET_ACTION" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -152,8 +152,8 @@
             android:label="Multi Action 1">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDE_WIDGET_ACTION" />
-                <action android:name="dedeadend.killmyapps.action.WIDE_WIDGET_REFRESH_COUNT" />
+                <action android:name="${applicationId}.action.WIDE_WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDE_WIDGET_REFRESH_COUNT" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -165,8 +165,8 @@
             android:label="Multi Action 2">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="dedeadend.killmyapps.action.WIDE_WIDGET_ACTION" />
-                <action android:name="dedeadend.killmyapps.action.WIDE_WIDGET_REFRESH_COUNT" />
+                <action android:name="${applicationId}.action.WIDE_WIDGET_ACTION" />
+                <action android:name="${applicationId}.action.WIDE_WIDGET_REFRESH_COUNT" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -220,7 +220,7 @@
             android:enabled="true"
             android:exported="false">
             <intent-filter>
-                <action android:name="dedeadend.killmyapps.action.SCHEDULED_KILL" />
+                <action android:name="${applicationId}.action.SCHEDULED_KILL" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>

@@ -3,10 +3,13 @@ package dedeadend.killmyapps.data;
 import android.app.ActivityManager;
 import android.content.Context;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.model.AppInfo;
+import dedeadend.killmyapps.util.ProtectedPackages;
 import dedeadend.killmyapps.util.ShizukuPlusUtils;
 import dedeadend.killmyapps.util.ShizukuUtils;
 import dedeadend.killmyapps.util.SuUtils;
@@ -29,11 +32,22 @@ public class Killer {
     }
 
     public static boolean killListOfApps(List<AppInfo> appList) {
+        if (appList == null)
+            return false;
+
         if (!checkAccess())
             return false;
 
+        List<AppInfo> safeList = new ArrayList<>(appList.size());
+        for (AppInfo app : appList) {
+            if (app != null && !ProtectedPackages.isProtected(app.getPkgName()))
+                safeList.add(app);
+        }
+        if (safeList.isEmpty())
+            return true;
+
         if (killerMode == 1) {
-            int result = SuUtils.killListOfApps(appList, killLevel);
+            int result = SuUtils.killListOfApps(safeList, killLevel);
             if (result == 0)
                 return true;
             else if (result == 1) {
@@ -42,7 +56,7 @@ public class Killer {
             } else
                 return false;
         } else if (killerMode == 2) {
-            int result = ShizukuUtils.killListOfApps(appList, killLevel);
+            int result = ShizukuUtils.killListOfApps(safeList, killLevel);
             if (result == 0)
                 return true;
             else if (result == 1) {
@@ -51,7 +65,7 @@ public class Killer {
             } else
                 return false;
         } else if (killerMode == 3) {
-            int result = ShizukuPlusUtils.killListOfApps(appList, killLevel);
+            int result = ShizukuPlusUtils.killListOfApps(safeList, killLevel);
             if (result == 0)
                 return true;
             else if (result == 1) {
@@ -64,7 +78,10 @@ public class Killer {
     }
 
     public static boolean killApp(String pkgName) {
-        if (pkgName.equals("dedeadend.killmyapps"))
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return false;
+
+        if (pkgName.equals(BuildConfig.APPLICATION_ID))
             selfDestruct();
 
         if (!checkAccess())

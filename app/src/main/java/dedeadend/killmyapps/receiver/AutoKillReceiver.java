@@ -9,11 +9,12 @@ import android.content.Intent;
 import java.util.Calendar;
 
 import dedeadend.killmyapps.App;
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.util.AutoKillHelper;
 
 public class AutoKillReceiver extends BroadcastReceiver {
 
-    public static final String ACTION_SCHEDULED_KILL = "dedeadend.killmyapps.action.SCHEDULED_KILL";
+    public static final String ACTION_SCHEDULED_KILL = BuildConfig.APPLICATION_ID + ".action.SCHEDULED_KILL";
     private static final int ALARM_REQUEST_CODE = 2001;
 
     @Override

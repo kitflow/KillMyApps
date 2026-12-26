@@ -7,7 +7,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dedeadend.killmyapps"
+        applicationId = "com.kitflow.killmyapps"
         minSdk = 28
         targetSdk = 37
         versionCode = 170
@@ -33,6 +33,7 @@ android {
         viewBinding = true
         aidl = true
         resValues = true
+        buildConfig = true
     }
 
     dependenciesInfo {

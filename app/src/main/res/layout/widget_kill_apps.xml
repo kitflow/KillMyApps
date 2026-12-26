@@ -30,7 +30,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="4dp"
-                android:text="KillMyApps"
+                android:text="@string/app_name"
                 android:textColor="@color/purple_400"
                 android:textSize="11sp"
                 android:textStyle="bold" />

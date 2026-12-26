@@ -9,6 +9,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import dedeadend.killmyapps.BuildConfig;
 import dedeadend.killmyapps.model.AppInfo;
 import rikka.shizuku.Shizuku;
 
@@ -57,6 +58,8 @@ public class ShizukuUtils {
     }
 
     public static boolean killApp(String pkgName, int level) {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return false;
         try {
             process = Shizuku.newProcess(new String[]{"sh"}, null, null);
             OutputStream os = process.getOutputStream();
@@ -88,8 +91,12 @@ public class ShizukuUtils {
             boolean killMyApps = false;
 
             for (AppInfo app : appList) {
+                if (app == null)
+                    continue;
                 String pkg = app.getPkgName();
-                if (pkg.equals("dedeadend.killmyapps")) {
+                if (pkg == null || ProtectedPackages.isProtected(pkg))
+                    continue;
+                if (pkg.equals(BuildConfig.APPLICATION_ID)) {
                     killMyApps = true;
                     continue;
                 }
@@ -119,6 +126,8 @@ public class ShizukuUtils {
     }
 
     private static void appendKillCommands(OutputStream os, String pkgName, int level) throws IOException {
+        if (pkgName == null || ProtectedPackages.isProtected(pkgName))
+            return;
         switch (level) {
             case 0:
                 os.write(("am kill " + pkgName + "\n").getBytes());
